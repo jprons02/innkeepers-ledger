@@ -49,6 +49,12 @@ ns.Data.Inns = {
   [6737] = { name = "Auberdine Inn", zone = 1439, faction = "Alliance" },
   -- Innkeeper Kimlya, Astranaar
   [6738] = { name = "Astranaar Inn", zone = 1440, faction = "Alliance" },
+  -- Innkeeper Janene, Theramore Isle
+  [6272] = { name = "Theramore Inn", zone = 1445, faction = "Alliance" },
+  -- Innkeeper Anderson, Southshore
+  [2352] = { name = "Southshore Inn", zone = 1424, faction = "Alliance" },
+  -- Innkeeper Lyshaerya, Nijel's Point
+  [11103] = { name = "Nijel's Point Inn", zone = 1443, faction = "Alliance" },
 }
 
 ns.Data.Zones = {
@@ -61,6 +67,9 @@ ns.Data.Zones = {
   [1437] = { name = "Wetlands", continent = 1415, seal = 107 },
   [1439] = { name = "Darkshore", continent = 1414, seal = 108 },
   [1440] = { name = "Ashenvale", continent = 1414, seal = 109 },
+  [1445] = { name = "Dustwallow Marsh", continent = 1414, seal = 110 },
+  [1424] = { name = "Hillsbrad Foothills", continent = 1415, seal = 111 },
+  [1443] = { name = "Desolace", continent = 1414, seal = 112 },
 }
 
 ns.Data.Continents = {

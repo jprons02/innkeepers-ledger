@@ -5,11 +5,9 @@
 > [decisions.md](decisions.md).
 > **Read when:** every session, first thing after `CLAUDE.md`.
 
-**Updated:** 2026-11-14 (the first live signature, at Auberdine Inn, 2026-11-13; the
-probe's third read adds Astranaar Inn, nine in all; the client is patched to build
-70938; the 2026-11-14 morning sessions add no inn, but show own sync messages echoing;
-the maintainer approves #62's phrases and #63's catalog as drafted; #167 opened to
-explore signing at any innkeeper, since the walk is the launch blocker)
+**Updated:** 2026-11-30 (the probe's fourth read, sessions 2026-11-27..30, adds
+Southshore, Theramore and Nijel's Point, twelve inns in all (#169); #167's spec,
+`specs/live-inns.md`, recommends signing at any innkeeper and waits on the maintainer)
 
 ## Current state
 
@@ -19,28 +17,29 @@ explore signing at any innkeeper, since the walk is the launch blocker)
   looks. Seen in the client on 2026-10-11 and 10-12: every tab, the inn page, the
   composer on both lines, every voice's conjunction strip (decisions.md 2026-10-11,
   2026-10-12, now in the October archive).
-- **`Data/Inns` holds nine inns** (zone seals 101..109): Calmbreeze Inn (Zephras Isle,
-  from the beta) and eight Alliance-only inns from the live probe (read 2026-11-06 and
-  twice on 2026-11-13): Lion's Pride Inn (Elwynn), The Gilded Rose (Stormwind), Sentinel
-  Hill Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater
-  Tavern (Wetlands) on Eastern Kingdoms (1415), and Auberdine Inn (Darkshore) and
-  Astranaar Inn (Ashenvale) on Kalimdor (1414). IDs, map chains and how each name was
-  got: [platform-forever.md](platform-forever.md) (the Collect item). **Sentinel Hill
-  Inn, Auberdine Inn and Astranaar Inn are DRAFT names** (`<town> Inn`, decisions.md
-  2026-11-13). **The walk (#12) continues.** Nothing is marked `complete`, so place
-  rules stay locked and the book shows "1 of 9+" (fails closed, #110/#118). The Inns
-  tab's list runs to two pages (16 rows each), and the seals list to two (7 each).
-- **The first live signature (2026-11-13):** at Auberdine Inn, after the live client's
-  `Data/Inns.lua` was updated that afternoon. The saved entry, the two-part owner name
-  and the empty `earned` list are as designed
-  ([platform-forever.md](platform-forever.md), the signing item). The live client's
-  `Data/Inns.lua` was replaced again that evening (nine inns), so it matches `dev`'s
-  shipped files and Astranaar Inn can be signed from the next login.
-- **Probe read through 2026-11-14 10:42** (two morning sessions, in a party and a
-  guild): no new innkeeper, no new signature; the AddOn's own `PARTY`/`GUILD` messages
-  echo back and are dropped, and no other player there ran the AddOn
-  ([platform-forever.md](platform-forever.md), the round-trip item). The next read
-  starts after that time.
+- **`Data/Inns` holds twelve inns** (zone seals 101..112): Calmbreeze Inn (Zephras Isle,
+  from the beta) and eleven Alliance-only inns from the live probe (read 2026-11-06,
+  twice on 2026-11-13 and on 2026-11-30): Lion's Pride Inn (Elwynn), The Gilded Rose
+  (Stormwind), Sentinel Hill Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn
+  (Loch Modan), Deepwater Tavern (Wetlands) and Southshore Inn (Hillsbrad) on Eastern
+  Kingdoms (1415), and Auberdine Inn (Darkshore), Astranaar Inn (Ashenvale), Theramore
+  Inn (Dustwallow Marsh) and Nijel's Point Inn (Desolace) on Kalimdor (1414). IDs, map
+  chains and how each name was got: [platform-forever.md](platform-forever.md) (the
+  Collect item). **Six are DRAFT `<town> Inn` names** (Sentinel Hill, Auberdine,
+  Astranaar, Southshore, Theramore, Nijel's Point; decisions.md 2026-11-13; Theramore's
+  client text is *Theramore Isle*). **The walk (#12) continues; still no Horde inn.**
+  Nothing is marked `complete`, so place rules stay locked and the book shows "1 of
+  12+" (fails closed, #110/#118). The Inns tab's list runs to two pages (16 rows each;
+  Eastern Kingdoms now runs onto page 2, which repeats its heading), and the seals list
+  to two (7 each, full).
+- **Live signatures:** one, at Auberdine Inn (2026-11-13; entry, two-part owner name
+  and empty `earned` as designed, [platform-forever.md](platform-forever.md), the
+  signing item). The 2026-11-27..30 sessions talked to the three new innkeepers before
+  the AddOn knew them, so nothing new was signed. The live client's `Data/Inns.lua` was
+  replaced on 2026-11-30 (twelve inns, matching `dev`), so all twelve can be signed from
+  the next login.
+- **Probe read through 2026-11-30 07:56** (196 NPCs in `npcs`; the `log` holds
+  2026-11-27..30). The next read starts after that time.
 - **`Data/*` is published as JSON (#156, on `dev`):** `docs/data/forever.json`, written
   by `scripts/data-json.lua`; CI fails when it's stale
   ([specs/data-json.md](specs/data-json.md)). **Regenerate and commit it with every
@@ -50,7 +49,7 @@ explore signing at any innkeeper, since the walk is the launch blocker)
   round (2026-10-12) ran clean. Layout checks in busted (#140) use a measured 0.6 em
   text width.
 - **Releasing:** last released to `main` on 2026-10-18 (#153). **`dev` is ahead by #156,
-  #160, #161 and #164:** `Data/Inns.lua` ships, so the first tag's notes should mention the
+  #160, #161, #164, #169 and the #167 spec:** `Data/Inns.lua` ships, so the first tag's notes should mention the
   inns (written at release time: the count changes as the walk goes on). `CHANGELOG.md` holds the first
   release's notes under `## Unreleased` (#152). No tags yet (maintainer gate). **CI:**
   eight required checks on `ubuntu-24.04`, green.
@@ -59,10 +58,14 @@ explore signing at any innkeeper, since the walk is the launch blocker)
 
 The code is ready; what's left is in-client data and checks, the maintainer's answers,
 and the tag. The CurseForge and Wago projects, page text and `release` tokens are done.
-**The blocker is coverage:** a player can sign only at inns in `Data/Inns` (nine, no
-Horde inn), so as built, launch waits on the walk. **#167** explores signing at any
-innkeeper the client recognizes (the binder icon), which would make the walk polish
-instead of a blocker; the maintainer decides after its spec. Until then, steps 1–4 stand.
+**The blocker is coverage:** a player can sign only at inns in `Data/Inns` (twelve, no
+Horde inn), so as built, launch waits on the walk. **#167's spec
+([specs/live-inns.md](specs/live-inns.md)) recommends signing at any innkeeper the
+client recognizes (the binder icon), in the first tag**, which makes the walk polish
+instead of a blocker: about 6 agent sessions over six child tickets (T1..T6, its §8),
+filed once the maintainer answers its Open questions. Its §9 in-client checks include
+one **release-blocking** item (no camp exposes a binder creature). Until the answer,
+steps 1–4 stand.
 1. **The walk (maintainer, live client):** talk to every innkeeper you pass (the probe
    logs each), and note per zone whether you've seen every inn in it. Visit Calmbreeze
    Inn early: it shows whether live kept the beta's IDs. One session with a second
@@ -81,9 +84,11 @@ instead of a blocker; the maintainer decides after its spec. Until then, steps 1
 
 ## Next step
 
-- **#167 is ready** (a spike: a spec, no code): signing at any innkeeper, not only those
-  in `Data/Inns`. Its outcome may change #157's timing (noting unknown innkeepers, PR
-  #163 held until the first tag, decisions.md 2026-11-04). #12 waits on the walk.
+- **#167 waits on the maintainer** (the spec's eight Open questions, below). On a go:
+  file T1..T6 from [live-inns.md §8](specs/live-inns.md#8-recommendation-size-and-child-tickets)
+  as `ready` tickets (T1 lands PR #163 adjusted; T3 is the security-sensitive sync
+  change), record the answers in decisions.md (superseding 2026-11-04's #157 timing if
+  answered so), and start T1. On a no-go, steps 1–4 above stand. #12 waits on the walk.
   Otherwise pick from Follow-ups (the encounter hold first), checking decisions.md first.
 - **When the maintainer reports a walk:** read the `npcs` table (not the `log`, which
   rolls over at 3 000 entries) of `WTF/Account/<account>/SavedVariables/!ILProbe.lua`
@@ -103,7 +108,7 @@ instead of a blocker; the maintainer decides after its spec. Until then, steps 1
 
 **Live since 2026-11-04.** Client `World of Warcraft\_forever_` (build 1.60.1.70755 at
 launch, 70938 by 2026-11-13), with the probe and `dev`'s AddOn installed on 2026-11-04;
-its `Data/Inns.lua` last replaced on 2026-11-13 (nine inns), so it matches `dev`'s
+its `Data/Inns.lua` last replaced on 2026-11-30 (twelve inns), so it matches `dev`'s
 shipped files
 ([platform-forever.md](platform-forever.md)). The beta client
 (`_classic_beta_`) is closed.
@@ -111,11 +116,15 @@ shipped files
 ## Open questions (maintainer to decide)
 
 None block work; DRAFTs ship until answered.
-- **Signing at any innkeeper (#167), once its spec lands:** go, no-go or a smaller
-  variant; the fallback name for an inn not in `Data/Inns`; how such inns show in the
-  book and whether they count toward totals and seals. The spec lists the questions;
-  nothing to answer before it exists. **Launch timing** waits on this answer or on the
-  walk.
+- **Signing at any innkeeper (#167):** the eight questions in
+  [live-inns.md → Open questions](specs/live-inns.md#open-questions-maintainer): go /
+  no-go / smaller variant (recommended: go, in the first tag); land #163 before the
+  first tag; the fallback name (recommended DRAFT `An inn in <zone>`); whether found
+  inns count (recommended: in totals and `inns n`, never place rules); where the book
+  shows them; sync of peers' signatures at inns you found (recommended: accept); a chat
+  line on finding one (recommended: none); and what the export carries of your notes
+  (recommended: only notes an exported entry references). **Launch timing** waits on
+  this answer or on the walk.
 - **Which zones to mark complete:** your call from the walk. The `"+"` wording is DRAFT.
 - **The book** ([book.md → Open questions](specs/book.md#open-questions-maintainer)) and
   **the composer** ([sign.md → Open questions](specs/sign.md#open-questions-maintainer)):
@@ -142,7 +151,12 @@ new innkeepers); the unticked
 [platform-forever.md checklist](platform-forever.md#verification-checklist-needs-a-forever-client-beta-until-2026-10-21-or-launch-2026-11-04)
 items (the mouse wheel on the composer lists; the rest of the signing checks; a second
 character in a party for round-trips, `UnitFullName("partyN")` and cross-realm names,
-#119/#128; a guild round-trip and one dungeon run).
+#119/#128; a guild round-trip and one dungeon run). Sign at Southshore, Theramore and
+Nijel's Point when next there (the live client knows them now). **For #167, if it's a
+go:** [live-inns.md §9](specs/live-inns.md#9-in-client-checks)'s checks; check 8 (a
+camp of every tier exposes no creature with *Make this inn your home.*) is
+release-blocking, and checks 1–2 (the icon's type; the binder option at your current
+home inn) must pass before the release depends on the feature.
 
 ## Follow-ups
 

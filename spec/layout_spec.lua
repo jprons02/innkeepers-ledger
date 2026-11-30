@@ -999,6 +999,30 @@ describe("Layout: the longest inputs fit (#143)", function()
     assert.equal(top(ui.panel) - 88, top(ui.last))
   end)
 
+  -- The shipped names (#12): every inn in Data/Inns, signed, on its page and as a stamp
+  -- on its continent's passport page. Unnamed inns read "Unknown inn of <client's town
+  -- text>" (decisions.md 2026-11-30), longer than most real names.
+  it("fits every shipped inn's name on its page and on its stamp", function()
+    local ns = login({ db = fullDb() })
+    local inns, t = {}, SEPT
+    for id, rec in pairs(ns.Data.Inns) do
+      if rec.alias == nil then
+        inns[#inns + 1] = id
+        t = t + WEEK
+        assert.equal("added", ns.ledger:addOwn({ inn = id, t = t, phrase = { 101 } }))
+      end
+    end
+    assert.is_true(#inns >= 12)
+    wow.slash("/ledger")
+    local out = {}
+    for _, id in ipairs(inns) do
+      ns.Book:OpenInn(id)
+      bookProblems(ns, "inn " .. id, out)
+    end
+    visitTab(ns, "collection", out)
+    assert.same({}, unique(out))
+  end)
+
   -- The conjunction strip's buttons are 124 wide, 116 inside the border: "Then, LOUDER...",
   -- "By the tides..." and "One must add..." (15 characters) are 108 px.
   it("every conjunction's label fits its button, in every voice", function()

@@ -36,9 +36,9 @@ ns.Data.Inns = {
   -- Innkeeper Farley, Goldshire
   [295] = { name = "Lion's Pride Inn", zone = 1429, faction = "Alliance" },
   -- Innkeeper Allison, Trade District
-  [6740] = { name = "The Gilded Rose", zone = 1453, faction = "Alliance" },
+  [6740] = { name = "Unknown inn of Trade District", zone = 1453, faction = "Alliance" },
   -- Innkeeper Heather, Sentinel Hill
-  [8931] = { name = "Sentinel Hill Inn", zone = 1436, faction = "Alliance" },
+  [8931] = { name = "Unknown inn of Sentinel Hill", zone = 1436, faction = "Alliance" },
   -- Innkeeper Brianna, Lakeshire
   [6727] = { name = "Lakeshire Inn", zone = 1433, faction = "Alliance" },
   -- Innkeeper Hearthstove, Thelsamar
@@ -46,15 +46,15 @@ ns.Data.Inns = {
   -- Innkeeper Helbrek, Menethil Harbor
   [1464] = { name = "Deepwater Tavern", zone = 1437, faction = "Alliance" },
   -- Innkeeper Shaussiy, Auberdine
-  [6737] = { name = "Auberdine Inn", zone = 1439, faction = "Alliance" },
+  [6737] = { name = "Unknown inn of Auberdine", zone = 1439, faction = "Alliance" },
   -- Innkeeper Kimlya, Astranaar
-  [6738] = { name = "Astranaar Inn", zone = 1440, faction = "Alliance" },
+  [6738] = { name = "Unknown inn of Astranaar", zone = 1440, faction = "Alliance" },
   -- Innkeeper Janene, Theramore Isle
-  [6272] = { name = "Theramore Inn", zone = 1445, faction = "Alliance" },
+  [6272] = { name = "Unknown inn of Theramore Isle", zone = 1445, faction = "Alliance" },
   -- Innkeeper Anderson, Southshore
-  [2352] = { name = "Southshore Inn", zone = 1424, faction = "Alliance" },
+  [2352] = { name = "Unknown inn of Southshore", zone = 1424, faction = "Alliance" },
   -- Innkeeper Lyshaerya, Nijel's Point
-  [11103] = { name = "Nijel's Point Inn", zone = 1443, faction = "Alliance" },
+  [11103] = { name = "Unknown inn of Nijel's Point", zone = 1443, faction = "Alliance" },
 }
 
 ns.Data.Zones = {

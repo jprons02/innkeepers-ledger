@@ -383,9 +383,9 @@ describe("Book: the Inns tab", function()
       return out
     end
     assert.same({ "Eastern Kingdoms", "Elwynn Forest", "Lion's Pride Inn",
-      "Hillsbrad Foothills", "Southshore Inn", "Loch Modan", "Stoutlager Inn",
-      "Redridge Mountains", "Lakeshire Inn", "Stormwind City", "The Gilded Rose", "Westfall",
-      "Sentinel Hill Inn" }, texts(4))
+      "Hillsbrad Foothills", "Unknown inn of Southshore", "Loch Modan", "Stoutlager Inn",
+      "Redridge Mountains", "Lakeshire Inn", "Stormwind City", "Unknown inn of Trade District",
+      "Westfall", "Unknown inn of Sentinel Hill" }, texts(4))
     assert.equal("0 of 7+", rows[4].sub:GetText())
     assert.equal("1 / 2", ui.left.label:GetText())
     -- The list's 16 rows are full: Eastern Kingdoms runs on to the next page, which
@@ -393,8 +393,9 @@ describe("Book: the Inns tab", function()
     ui.left.next:Click()
     assert.equal("2 / 2", ui.left.label:GetText())
     assert.same({ "Eastern Kingdoms", "Wetlands", "Deepwater Tavern", "Kalimdor", "Ashenvale",
-      "Astranaar Inn", "Darkshore", "Auberdine Inn", "Desolace", "Nijel's Point Inn",
-      "Dustwallow Marsh", "Theramore Inn" }, texts(1))
+      "Unknown inn of Astranaar", "Darkshore", "Unknown inn of Auberdine", "Desolace",
+      "Unknown inn of Nijel's Point", "Dustwallow Marsh", "Unknown inn of Theramore Isle" },
+      texts(1))
     assert.equal("0 of 7+", rows[1].sub:GetText())
     assert.equal("0 of 4+", rows[4].sub:GetText())
     -- The label and the page buttons sit on the page file's dark bottom edge (#12): the

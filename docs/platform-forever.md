@@ -213,16 +213,15 @@ in the sections above. **Partly** means the rest of the item is still open.
       The probe logs every NPC talked to, so this fills in during normal play.
       **Partly** ✅: 12 inns so far. Calmbreeze Inn (Zephras Isle, from the beta), and from
       the live probe (read 2026-11-06, twice on 2026-11-13 and on 2026-11-30; 196 NPCs
-      talked to), 11 Alliance inns: Lion's Pride Inn (Elwynn), The Gilded Rose
-      (Stormwind), Sentinel Hill Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn
-      (Loch Modan), Deepwater Tavern (Wetlands), Southshore Inn (Innkeeper Anderson 2352,
-      Hillsbrad Foothills), Auberdine Inn (Darkshore), Astranaar Inn (Innkeeper Kimlya
-      6738, Ashenvale), Theramore Inn (Innkeeper Janene 6272, Dustwallow Marsh) and
-      Nijel's Point Inn (Innkeeper Lyshaerya 11103, Desolace). The client names four inns
-      (minimap or subzone text): Lion's Pride Inn, Lakeshire Inn, Stoutlager Inn,
-      Deepwater Tavern; The Gilded Rose is the inn's known name, and the other six are
-      `<town> Inn` (the client gives only the town; for Theramore its text is *Theramore
-      Isle*, shortened to the town). No alias seen yet. The probe's
+      talked to), 11 Alliance inns, four named by the client: Lion's Pride Inn (Elwynn),
+      Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater Tavern (Wetlands);
+      and seven the client gives only a town for, listed as `Unknown inn of <town>`
+      (decisions.md 2026-11-30): Trade District (Innkeeper Allison 6740, Stormwind),
+      Sentinel Hill (Westfall), Southshore (Innkeeper Anderson 2352, Hillsbrad
+      Foothills), Auberdine (Darkshore), Astranaar (Innkeeper Kimlya 6738, Ashenvale),
+      Theramore Isle (Innkeeper Janene 6272, Dustwallow Marsh) and Nijel's Point
+      (Innkeeper Lyshaerya 11103, Desolace). The four names are the client's minimap or subzone text; the town text is verbatim
+      (no name is invented or taken from outside the client). No alias seen yet. The probe's
       `npcs` table keeps every NPC; its `log` rolls over at 3 000 entries (about three
       days of play), so read `npcs` for inns
 - [ ] Map IDs readable at each inn (`C_Map.GetBestMapForUnit("player")`, then the
@@ -258,7 +257,7 @@ in the sections above. **Partly** means the rest of the item is still open.
   - [x] a second click the same week → "You've signed this guestbook this week. Sign
         again after the weekly reset (in 19 hours)." ✅, i.e. Tuesday 16:00 UTC
   - [x] **the first live signature** ✅ (2026-11-13, build 70938): at Innkeeper Shaussiy
-        (Auberdine Inn, `6737`), the saved file holds one own entry
+        (Auberdine, `6737`), the saved file holds one own entry
         `{ inn = 6737, phrase = { 382, 1404 } }` ("We are most pleased with a quiet
         village.", a voice-8 template). The owner's name is stored in the two-part
         `<name> <surname>` form; `earned` stays empty, as it should while no zone is

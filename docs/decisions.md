@@ -10,6 +10,27 @@ top that supersedes it (and links it) rather than editing history.
 
 ---
 
+### 2026-11-30 — No invented names: an inn the client doesn't name is `Unknown inn of <town>`
+
+**Supersedes 2026-11-13's `<town> Inn`.** The maintainer: names of in-game things are
+never made up. An inn's name in `Data/Inns` is either the client's own text for it
+(minimap or subzone, as with *Lion's Pride Inn*) or **`Unknown inn of <the client's own
+town text, verbatim>`** until the real name is known from the client. The seven unnamed
+inns are renamed: *Unknown inn of Trade District* (Innkeeper Allison 6740, was *The
+Gilded Rose*: that is the inn's name from outside the client, not read in it), *Unknown
+inn of Sentinel Hill*, *of Auberdine*, *of Astranaar*, *of Southshore*, *of Theramore
+Isle* (the client's text, not shortened) and *of Nijel's Point*. Names are display data
+keyed by NPC ID, so this costs nothing before the first tag; after it a name can still be
+corrected (only IDs freeze). A real name replaces the placeholder only when the client
+shows it. The same rule answers #167's fallback-name question (its spec, §3.3.1): a found
+inn reads `Unknown inn of <zone>`, from the client's map data. A layout test now lays out
+every shipped inn's page and stamp, so a longer town text is caught (the inn page's stamp
+holds about 29 characters on two lines). **Rejected:** *`<town> Inn`* (invents a name);
+*a well-known name the client didn't show* (unverified); *the bare town* (reads as a
+place, not an inn).
+
+---
+
 ### 2026-11-14 — The phrase set (#62) and the cosmetic catalog (#63) ship as drafted
 
 The maintainer approved both drafts for the first tag, so their IDs freeze with it (after

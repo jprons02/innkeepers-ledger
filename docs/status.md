@@ -7,7 +7,8 @@
 
 **Updated:** 2026-11-30 (the probe's fourth read, sessions 2026-11-27..30, adds
 Southshore, Theramore and Nijel's Point, twelve inns in all (#169); #167's spec,
-`specs/live-inns.md`, recommends signing at any innkeeper and waits on the maintainer)
+`specs/live-inns.md`, recommends signing at any innkeeper and waits on the maintainer;
+the maintainer rules out invented names: unnamed inns read `Unknown inn of <town>`)
 
 ## Current state
 
@@ -19,20 +20,20 @@ Southshore, Theramore and Nijel's Point, twelve inns in all (#169); #167's spec,
   2026-10-12, now in the October archive).
 - **`Data/Inns` holds twelve inns** (zone seals 101..112): Calmbreeze Inn (Zephras Isle,
   from the beta) and eleven Alliance-only inns from the live probe (read 2026-11-06,
-  twice on 2026-11-13 and on 2026-11-30): Lion's Pride Inn (Elwynn), The Gilded Rose
-  (Stormwind), Sentinel Hill Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn
-  (Loch Modan), Deepwater Tavern (Wetlands) and Southshore Inn (Hillsbrad) on Eastern
-  Kingdoms (1415), and Auberdine Inn (Darkshore), Astranaar Inn (Ashenvale), Theramore
-  Inn (Dustwallow Marsh) and Nijel's Point Inn (Desolace) on Kalimdor (1414). IDs, map
+  twice on 2026-11-13 and on 2026-11-30). Named by the client: Lion's Pride Inn
+  (Elwynn), Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater Tavern
+  (Wetlands). **Seven read only as a town, so they're listed as `Unknown inn of <town>`**
+  (decisions.md 2026-11-30; no invented names): Trade District (Stormwind), Sentinel Hill
+  (Westfall), Southshore (Hillsbrad) on Eastern Kingdoms (1415); Auberdine (Darkshore),
+  Astranaar (Ashenvale), Theramore Isle (Dustwallow Marsh), Nijel's Point (Desolace) on
+  Kalimdor (1414). IDs, map
   chains and how each name was got: [platform-forever.md](platform-forever.md) (the
-  Collect item). **Six are DRAFT `<town> Inn` names** (Sentinel Hill, Auberdine,
-  Astranaar, Southshore, Theramore, Nijel's Point; decisions.md 2026-11-13; Theramore's
-  client text is *Theramore Isle*). **The walk (#12) continues; still no Horde inn.**
+  Collect item). **The walk (#12) continues; still no Horde inn.**
   Nothing is marked `complete`, so place rules stay locked and the book shows "1 of
   12+" (fails closed, #110/#118). The Inns tab's list runs to two pages (16 rows each;
   Eastern Kingdoms now runs onto page 2, which repeats its heading), and the seals list
   to two (7 each, full).
-- **Live signatures:** one, at Auberdine Inn (2026-11-13; entry, two-part owner name
+- **Live signatures:** one, at the Auberdine inn (2026-11-13; entry, two-part owner name
   and empty `earned` as designed, [platform-forever.md](platform-forever.md), the
   signing item). The 2026-11-27..30 sessions talked to the three new innkeepers before
   the AddOn knew them, so nothing new was signed. The live client's `Data/Inns.lua` was
@@ -119,7 +120,7 @@ None block work; DRAFTs ship until answered.
 - **Signing at any innkeeper (#167):** the eight questions in
   [live-inns.md → Open questions](specs/live-inns.md#open-questions-maintainer): go /
   no-go / smaller variant (recommended: go, in the first tag); land #163 before the
-  first tag; the fallback name (recommended DRAFT `An inn in <zone>`); whether found
+  first tag; the fallback name (answered 2026-11-30: `Unknown inn of <zone>`); whether found
   inns count (recommended: in totals and `inns n`, never place rules); where the book
   shows them; sync of peers' signatures at inns you found (recommended: accept); a chat
   line on finding one (recommended: none); and what the export carries of your notes
@@ -138,8 +139,9 @@ None block work; DRAFTs ship until answered.
   - **Conjunction strip:** 6 buttons, 3 a row, Hearthside's 7 page; or three rows of
     three (22 taller)? 4 a row is out (labels measured).
   - **Inn page rows:** headings 30 high, others 64. Fine, or tighter?
-- **Inn names (DRAFT):** *Sentinel Hill Inn*, *Auberdine Inn* and *Astranaar Inn* are
-  `<town> Inn` because the client gives only the town (decisions.md 2026-11-13). Keep, or rename?
+- **Inn names:** seven inns are `Unknown inn of <town>` until the client shows a real
+  name (decisions.md 2026-11-30). If you see an inn's name in the game (a sign, the
+  minimap, a quest), tell an agent where, and it can be checked in the probe.
 - **Export (#64):** as in its spec's Open questions. (Phrase wording #62 and the
   cosmetic catalog #63 were answered 2026-11-14: as drafted.)
 

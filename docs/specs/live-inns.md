@@ -48,8 +48,9 @@ it needs that aren't verified are in [§9](#9-in-client-checks).
 Already decided (not reopened): *Inns only in v1*
 ([archive/decisions-2026-09.md](../archive/decisions-2026-09.md#2026-09-25--inns-only-in-v1));
 peer data is untrusted and only a sender's **own** signatures are accepted; `Data/Inns`
-changes only with an AddOn update; an inn the client doesn't name is `<town> Inn`
-(DRAFT, [decisions.md](../decisions.md) 2026-11-13); #157 ships after the first tag
+changes only with an AddOn update; an inn the client doesn't name is `Unknown inn of <town>`,
+never an invented name ([decisions.md](../decisions.md) 2026-11-30, superseding
+2026-11-13's `<town> Inn`); #157 ships after the first tag
 (decisions.md 2026-11-04; [§3.8](#38-overlap-with-157-and-pr-163) recommends changing
 that, for the maintainer to decide); after the first release no `Data/Inns` record is
 removed or renumbered.
@@ -301,6 +302,10 @@ book on its page ([§3.6](#36-the-book)).
 
 #### 3.3.1 The fallback name (DRAFT, the maintainer's)
 
+**Answered 2026-11-30 (decisions.md):** no invented names, so N1's mechanics with the
+wording `Unknown inn of <zone>` ("Unknown inn of The Barrens"); N2 and N3 are out. Read
+`An inn in ` below as `Unknown inn of `. The options as weighed:
+
 A found inn has no name in the data. Options:
 
 | | Name | Stored | Pros | Cons |
@@ -324,8 +329,8 @@ beside the data's English inn names; accepted.
 |---|---|
 | `cannot_record` | `This inn can't be added to your ledger right now.` |
 
-Every other line is unchanged; `added` reads "You signed the guestbook of An inn in The
-Barrens." under N1.
+Every other line is unchanged; `added` reads "You signed the guestbook of Unknown inn of
+The Barrens." under the answer.
 
 ### 3.4 Sync
 
@@ -519,8 +524,10 @@ and no counts; stamps unchanged.
 Bounds ([book.md §3.9](book.md#39-bounds-and-readiness)): at most 200 found inns and 400
 names per build; the inn page's reads are unchanged (one group, one NPC ID for a found
 inn). The layout checks (`spec/layout_spec.lua`) must hold the longest fallback name
-(`An inn in ` + a 64-byte zone name + ` (12)`); if it doesn't fit the inn page's title,
-the implementer reports the measured width rather than shrinking the font.
+(`Unknown inn of ` + a 64-byte zone name + ` (12)`), on the inn page's title **and its
+stamp** (about 29 characters on two lines today; `spec/layout_spec.lua`'s shipped-names
+test); if it doesn't fit, the implementer reports the measured width rather than
+shrinking the font.
 
 ### 3.7 The export and the JSON
 
@@ -969,9 +976,9 @@ before the release leans on the feature. **Item 8 is release-blocking.**
    Recommended: go, in the first tag.
 2. **#157's timing:** land #163 before the first tag as this feature's base (M1,
    superseding the 2026-11-04 timing), or keep it for the release after?
-3. **The fallback name** ([§3.3.1](#331-the-fallback-name-draft-the-maintainers)): N1
-   `An inn in <zone>` (recommended DRAFT), N2 `<town> Inn`, N3 the innkeeper's name, or
-   N4 `An unlisted inn`? And the wording of the `cannot_record` line.
+3. **The fallback name** ([§3.3.1](#331-the-fallback-name-draft-the-maintainers)):
+   **answered 2026-11-30**, `Unknown inn of <zone>` (no invented names). Still open: the
+   wording of the `cannot_record` line.
 4. **Do found inns count** ([§3.5](#35-collection-cosmetics-and-totals))? P2 (in
    totals and `inns n`, never toward place rules; recommended) or P1 (a shelf, counting
    nowhere)?

@@ -28,15 +28,15 @@
   "inns": {
     "295": {"faction": "Alliance", "name": "Lion's Pride Inn", "zone": 1429},
     "1464": {"faction": "Alliance", "name": "Deepwater Tavern", "zone": 1437},
-    "2352": {"faction": "Alliance", "name": "Southshore Inn", "zone": 1424},
-    "6272": {"faction": "Alliance", "name": "Theramore Inn", "zone": 1445},
+    "2352": {"faction": "Alliance", "name": "Unknown inn of Southshore", "zone": 1424},
+    "6272": {"faction": "Alliance", "name": "Unknown inn of Theramore Isle", "zone": 1445},
     "6727": {"faction": "Alliance", "name": "Lakeshire Inn", "zone": 1433},
     "6734": {"faction": "Alliance", "name": "Stoutlager Inn", "zone": 1432},
-    "6737": {"faction": "Alliance", "name": "Auberdine Inn", "zone": 1439},
-    "6738": {"faction": "Alliance", "name": "Astranaar Inn", "zone": 1440},
-    "6740": {"faction": "Alliance", "name": "The Gilded Rose", "zone": 1453},
-    "8931": {"faction": "Alliance", "name": "Sentinel Hill Inn", "zone": 1436},
-    "11103": {"faction": "Alliance", "name": "Nijel's Point Inn", "zone": 1443},
+    "6737": {"faction": "Alliance", "name": "Unknown inn of Auberdine", "zone": 1439},
+    "6738": {"faction": "Alliance", "name": "Unknown inn of Astranaar", "zone": 1440},
+    "6740": {"faction": "Alliance", "name": "Unknown inn of Trade District", "zone": 1453},
+    "8931": {"faction": "Alliance", "name": "Unknown inn of Sentinel Hill", "zone": 1436},
+    "11103": {"faction": "Alliance", "name": "Unknown inn of Nijel's Point", "zone": 1443},
     "254089": {"name": "Calmbreeze Inn", "zone": 2521}
   },
   "phraseCategories": {

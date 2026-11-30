@@ -211,15 +211,18 @@ in the sections above. **Partly** means the rest of the item is still open.
       seals are numbered 101, 102, … in the order zones are added
       ([specs/collection-cosmetics.md §8](specs/collection-cosmetics.md#8-contract-for-later-slices)).
       The probe logs every NPC talked to, so this fills in during normal play.
-      **Partly** ✅: 9 inns so far. Calmbreeze Inn (Zephras Isle, from the beta), and from
-      the live probe (read 2026-11-06 and twice on 2026-11-13; 113 NPCs talked to), 8
-      Alliance inns: Lion's Pride Inn (Elwynn), The Gilded Rose (Stormwind), Sentinel Hill
-      Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater
-      Tavern (Wetlands), Auberdine Inn (Darkshore), Astranaar Inn (Innkeeper Kimlya 6738,
-      Ashenvale). The client names four inns (minimap or subzone text): Lion's Pride Inn,
-      Lakeshire Inn, Stoutlager Inn, Deepwater Tavern; The Gilded Rose is the inn's known
-      name, and Sentinel Hill Inn, Auberdine Inn and Astranaar Inn are `<town> Inn` (the
-      client gives only the town). No alias seen yet. The probe's
+      **Partly** ✅: 12 inns so far. Calmbreeze Inn (Zephras Isle, from the beta), and from
+      the live probe (read 2026-11-06, twice on 2026-11-13 and on 2026-11-30; 196 NPCs
+      talked to), 11 Alliance inns: Lion's Pride Inn (Elwynn), The Gilded Rose
+      (Stormwind), Sentinel Hill Inn (Westfall), Lakeshire Inn (Redridge), Stoutlager Inn
+      (Loch Modan), Deepwater Tavern (Wetlands), Southshore Inn (Innkeeper Anderson 2352,
+      Hillsbrad Foothills), Auberdine Inn (Darkshore), Astranaar Inn (Innkeeper Kimlya
+      6738, Ashenvale), Theramore Inn (Innkeeper Janene 6272, Dustwallow Marsh) and
+      Nijel's Point Inn (Innkeeper Lyshaerya 11103, Desolace). The client names four inns
+      (minimap or subzone text): Lion's Pride Inn, Lakeshire Inn, Stoutlager Inn,
+      Deepwater Tavern; The Gilded Rose is the inn's known name, and the other six are
+      `<town> Inn` (the client gives only the town; for Theramore its text is *Theramore
+      Isle*, shortened to the town). No alias seen yet. The probe's
       `npcs` table keeps every NPC; its `log` rolls over at 3 000 entries (about three
       days of play), so read `npcs` for inns
 - [ ] Map IDs readable at each inn (`C_Map.GetBestMapForUnit("player")`, then the
@@ -229,8 +232,8 @@ in the sections above. **Partly** means the rest of the item is still open.
       ancestor** (Zone 2521 → World 947), so it's grouped under Azeroth (947) (#76). In
       live, every inn's chain reads Zone → Continent → World 947: Eastern Kingdoms
       (1415) for Elwynn 1429, Stormwind City 1453, Westfall 1436, Redridge 1433, Loch
-      Modan 1432 and Wetlands 1437; Kalimdor (1414) for Darkshore 1439 and Ashenvale
-      1440. Still open: the chain for every other Forever zone, as the collection fills
+      Modan 1432, Wetlands 1437 and Hillsbrad Foothills 1424; Kalimdor (1414) for
+      Darkshore 1439, Ashenvale 1440, Dustwallow Marsh 1445 and Desolace 1443. Still open: the chain for every other Forever zone, as the collection fills
       in
 - [x] The player's faction token ✅: `UnitFactionGroup("player")` returns `"Alliance"`
       (readable, English); `UnitFactionGroup("npc")` gives an NPC's faction (`"Horde"`,

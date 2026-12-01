@@ -1241,8 +1241,7 @@ describe("Data/Inns (the shipped places)", function()
   it("ships no marks yet: a signature at Calmbreeze completes nothing (#110)", function()
     -- Until the walk knows each zone and continent in full, they stay unmarked.
     assert.is_false(Collection.complete())
-    for _, zone in ipairs({ 2521, 1429, 1453, 1436, 1433, 1432, 1437, 1439, 1440, 1445, 1424,
-      1443 }) do
+    for zone in pairs(DATA.Zones) do
       assert.is_false(Collection.zone(zone).complete, zone)
     end
     for _, continent in ipairs({ 947, 1415, 1414 }) do
@@ -1250,9 +1249,9 @@ describe("Data/Inns (the shipped places)", function()
     end
     local p = Collection.progress({ { inn = 254089, t = T, phrase = { 1 } } }, "Alliance")
     assert.equal(1, p.signed)
-    assert.equal(12, p.total)
-    -- Every live inn walked so far is Alliance only: a Horde total leaves them out.
-    assert.equal(1, Collection.progress({}, "Horde").total)
+    -- 54 inns: 21 Alliance, 22 Horde, 11 for both; each side counts its own and both's.
+    assert.equal(32, p.total)
+    assert.equal(33, Collection.progress({}, "Horde").total)
     assert.is_nil(p.done)
     assert.is_nil(p.byZone[2521].done)
     assert.is_nil(p.byContinent[947].done)

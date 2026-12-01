@@ -5,10 +5,9 @@
 > [decisions.md](decisions.md).
 > **Read when:** every session, first thing after `CLAUDE.md`.
 
-**Updated:** 2026-11-30 (the probe's fourth read, sessions 2026-11-27..30, adds
-Southshore, Theramore and Nijel's Point, twelve inns in all (#169); #167's spec,
-`specs/live-inns.md`, recommends signing at any innkeeper and waits on the maintainer;
-the maintainer rules out invented names: unnamed inns read `Unknown inn of <town>`)
+**Updated:** 2026-12-01 (`Data/Inns` grows from 12 to 54 inns from public NPC lists for
+Forever, the first Horde inns among them, under the list's town until the walk confirms
+each (decisions.md 2026-12-01); #167's spec still waits on the maintainer)
 
 ## Current state
 
@@ -18,27 +17,22 @@ the maintainer rules out invented names: unnamed inns read `Unknown inn of <town
   looks. Seen in the client on 2026-10-11 and 10-12: every tab, the inn page, the
   composer on both lines, every voice's conjunction strip (decisions.md 2026-10-11,
   2026-10-12, now in the October archive).
-- **`Data/Inns` holds twelve inns** (zone seals 101..112): Calmbreeze Inn (Zephras Isle,
-  from the beta) and eleven Alliance-only inns from the live probe (read 2026-11-06,
-  twice on 2026-11-13 and on 2026-11-30). Named by the client: Lion's Pride Inn
-  (Elwynn), Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater Tavern
-  (Wetlands). **Seven read only as a town, so they're listed as `Unknown inn of <town>`**
-  (decisions.md 2026-11-30; no invented names): Trade District (Stormwind), Sentinel Hill
-  (Westfall), Southshore (Hillsbrad) on Eastern Kingdoms (1415); Auberdine (Darkshore),
-  Astranaar (Ashenvale), Theramore Isle (Dustwallow Marsh), Nijel's Point (Desolace) on
-  Kalimdor (1414). IDs, map
-  chains and how each name was got: [platform-forever.md](platform-forever.md) (the
-  Collect item). **The walk (#12) continues; still no Horde inn.**
+- **`Data/Inns` holds 54 inns** (21 Alliance, 22 Horde, 11 for both; 41 zones, seals
+  101..141). **Twelve are confirmed in the client** (Calmbreeze Inn from the beta; eleven
+  Alliance inns from the live probe, read 2026-11-06..30: four named by the client, seven
+  `Unknown inn of <town>`; [platform-forever.md](platform-forever.md), the Collect item).
+  **42 come from public NPC lists** and read `Unknown inn of <the list's town>` (decisions.md
+  2026-12-01): their towns, factions and twelve of their zones' map IDs are unverified,
+  and **map IDs freeze at the first tag**. The walk (#12) confirms each inn as before.
   Nothing is marked `complete`, so place rules stay locked and the book shows "1 of
-  12+" (fails closed, #110/#118). The Inns tab's list runs to two pages (16 rows each;
-  Eastern Kingdoms now runs onto page 2, which repeats its heading), and the seals list
-  to two (7 each, full).
+  32+" for an Alliance player (fails closed, #110/#118). The Inns tab's list now runs to
+  several pages, each repeating its continent heading; the seals list to five (7 each).
 - **Live signatures:** one, at the Auberdine inn (2026-11-13; entry, two-part owner name
   and empty `earned` as designed, [platform-forever.md](platform-forever.md), the
   signing item). The 2026-11-27..30 sessions talked to the three new innkeepers before
   the AddOn knew them, so nothing new was signed. The live client's `Data/Inns.lua` was
-  replaced on 2026-11-30 (twelve inns, matching `dev`), so all twelve can be signed from
-  the next login.
+  replaced on 2026-12-01 (54 inns, matching `dev`), so all of them can be signed from the
+  next login.
 - **Probe read through 2026-11-30 07:56** (196 NPCs in `npcs`; the `log` holds
   2026-11-27..30). The next read starts after that time.
 - **`Data/*` is published as JSON (#156, on `dev`):** `docs/data/forever.json`, written
@@ -59,8 +53,8 @@ the maintainer rules out invented names: unnamed inns read `Unknown inn of <town
 
 The code is ready; what's left is in-client data and checks, the maintainer's answers,
 and the tag. The CurseForge and Wago projects, page text and `release` tokens are done.
-**The blocker is coverage:** a player can sign only at inns in `Data/Inns` (twelve, no
-Horde inn), so as built, launch waits on the walk. **#167's spec
+**The blocker is coverage:** a player can sign only at inns in `Data/Inns` (54, 42 of them
+from public lists and unverified), so as built, launch waits on the walk confirming them. **#167's spec
 ([specs/live-inns.md](specs/live-inns.md)) recommends signing at any innkeeper the
 client recognizes (the binder icon), in the first tag**, which makes the walk polish
 instead of a blocker: about 6 agent sessions over six child tickets (T1..T6, its §8),
@@ -109,7 +103,7 @@ steps 1–4 stand.
 
 **Live since 2026-11-04.** Client `World of Warcraft\_forever_` (build 1.60.1.70755 at
 launch, 70938 by 2026-11-13), with the probe and `dev`'s AddOn installed on 2026-11-04;
-its `Data/Inns.lua` last replaced on 2026-11-30 (twelve inns), so it matches `dev`'s
+its `Data/Inns.lua` last replaced on 2026-12-01 (54 inns), so it matches `dev`'s
 shipped files
 ([platform-forever.md](platform-forever.md)). The beta client
 (`_classic_beta_`) is closed.

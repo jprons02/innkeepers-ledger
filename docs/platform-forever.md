@@ -221,7 +221,9 @@ in the sections above. **Partly** means the rest of the item is still open.
       Foothills), Auberdine (Darkshore), Astranaar (Innkeeper Kimlya 6738, Ashenvale),
       Theramore Isle (Innkeeper Janene 6272, Dustwallow Marsh) and Nijel's Point
       (Innkeeper Lyshaerya 11103, Desolace). The four names are the client's minimap or subzone text; the town text is verbatim
-      (no name is invented or taken from outside the client). No alias seen yet. The probe's
+      (no name is invented or taken from outside the client). No alias seen yet. **The other 42 inns in
+      `Data/Inns` are from public NPC lists, not the client** (decisions.md 2026-12-01):
+      confirm each one's town text, faction and map chain on the walk. The probe's
       `npcs` table keeps every NPC; its `log` rolls over at 3 000 entries (about three
       days of play), so read `npcs` for inns
 - [ ] Map IDs readable at each inn (`C_Map.GetBestMapForUnit("player")`, then the
@@ -232,8 +234,11 @@ in the sections above. **Partly** means the rest of the item is still open.
       live, every inn's chain reads Zone → Continent → World 947: Eastern Kingdoms
       (1415) for Elwynn 1429, Stormwind City 1453, Westfall 1436, Redridge 1433, Loch
       Modan 1432, Wetlands 1437 and Hillsbrad Foothills 1424; Kalimdor (1414) for
-      Darkshore 1439, Ashenvale 1440, Dustwallow Marsh 1445 and Desolace 1443. Still open: the chain for every other Forever zone, as the collection fills
-      in
+      Darkshore 1439, Ashenvale 1440, Dustwallow Marsh 1445 and Desolace 1443. The
+      probe's chains (to 2026-11-30) also read Riverglades 2548 (Eastern Kingdoms) and
+      Shen'dralas 2652 (Kalimdor), both Forever-only, and 20 more Classic zones, every one
+      at its Classic map ID. Still open: the chains for 1411, 1418, 1420, 1423, 1425,
+      1447, 1451, 1452, 1454, 1456, 1458 and Mount Hyjal 2482 (its continent too)
 - [x] The player's faction token ✅: `UnitFactionGroup("player")` returns `"Alliance"`
       (readable, English); `UnitFactionGroup("npc")` gives an NPC's faction (`"Horde"`,
       `"Alliance"`, or nothing for neutral ones), `UnitReaction` its standing

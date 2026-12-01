@@ -785,10 +785,10 @@ describe("Layout: each check fails on a broken layout", function()
     row.text:SetText(string.rep("Rested here, dreaming of home. ", 8))
     out = bookProblems(ns, "broken")
     assert.is_true(has(out, "inn.rows[2].text (", "72.0) leaves ("), table.concat(out, "\n"))
-    -- More lines than a box of set height holds: a stamp's name, 28 high.
+    -- More lines than a box of set height holds: a stamp's name, 44 high.
     ui.inn.stamp.name:SetText(string.rep("Calmbreeze ", 6))
     out = bookProblems(ns, "broken")
-    assert.is_true(has(out, "inn.stamp.name: \"Calmbreeze", "is 6 lines (60.0 high) in 28.0"),
+    assert.is_true(has(out, "inn.stamp.name: \"Calmbreeze", "is 6 lines (60.0 high) in 44.0"),
       table.concat(out, "\n"))
     row.text:SetText(string.rep("W", 60)) -- one word wider than the box
     out = bookProblems(ns, "broken")

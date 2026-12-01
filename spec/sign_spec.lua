@@ -982,7 +982,10 @@ describe("Core recording unlocks at login", function()
   end)
 
   it("fills earned for a saved signature once its places are marked complete", function()
-    login({ db = db(ledgerData(1)), setup = markedFlow })
+    local data = ledgerData(1)
+    -- Zephras Isle's second inn (Donaal Downbreeze), so the isle is signed in full.
+    data.own[2] = { inn = 255940, t = T, phrase = { 101 } }
+    login({ db = db(data), setup = markedFlow })
     -- Zephras Isle's seal and Azeroth's quill; not "every inn" (2), with more inns shipped.
     assert.same({ [101] = T, [1003] = T }, saved().earned)
   end)

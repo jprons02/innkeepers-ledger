@@ -575,12 +575,12 @@ describe("data-json and the real data", function()
       '    "295": {"faction": "Alliance", "name": "Lion\'s Pride Inn", "zone": 1429},',
       '    "101": {"kind": "seal", "name": "Zephras Isle", "rule": {"kind": "zone", '
         .. '"zone": 2521}},',
-      '    "254089": {"name": "Calmbreeze Inn", "zone": 2521}',
+      '    "254089": {"name": "Calmbreeze Inn", "zone": 2521},',
       '    "1": {"kind": "template", "text": "Rested here, dreaming of {w}.", "voice": 1},',
       '    "501": {"kind": "conj", "text": "And then...", "voice": 1},',
       '    "1001": {"cat": 1, "kind": "word", "text": "home"},',
       '  "schema": 1,',
-      '    "2521": {"complete": false, "continent": 947, "name": "Zephras Isle", "seal": 101}',
+      '    "2521": {"complete": false, "continent": 947, "name": "Zephras Isle", "seal": 101},',
     }) do
       assert.is_truthy(text:find("\n" .. line .. "\n", 1, true), line)
     end

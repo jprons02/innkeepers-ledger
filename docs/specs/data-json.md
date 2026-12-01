@@ -151,7 +151,8 @@ newer than the file wrote the export.
   "inns": {
     "295": {"faction": "Alliance", "name": "Lion's Pride Inn", "zone": 1429},
     …
-    "254089": {"name": "Calmbreeze Inn", "zone": 2521}
+    "254089": {"name": "Calmbreeze Inn", "zone": 2521},
+    …
   },
   "phraseCategories": {
     "1": "Hearth and home",
@@ -175,7 +176,8 @@ newer than the file wrote the export.
   "zones": {
     "1429": {"complete": false, "continent": 1415, "name": "Elwynn Forest", "seal": 102},
     …
-    "2521": {"complete": false, "continent": 947, "name": "Zephras Isle", "seal": 101}
+    "2521": {"complete": false, "continent": 947, "name": "Zephras Isle", "seal": 101},
+    …
   }
 }
 ```

@@ -10,6 +10,35 @@ top that supersedes it (and links it) rather than editing history.
 
 ---
 
+### 2026-12-01 — Inns not yet walked ship from public NPC lists, under the list's town
+
+The maintainer asked to move faster than the walk (#12): `Data/Inns` now holds **54
+inns** (21 Alliance, 22 Horde, 11 for both) in 41 zones, the 42 new ones from two public
+NPC databases for Forever. **Why trust them:** their NPC IDs matched all 12 inns the
+probe had confirmed, and Forever-only innkeepers (IDs above 200000) show they read Forever's
+own data. **Map IDs:** 17 of the 29 new zones' IDs are the client's own, from the probe's
+map chains (including Riverglades 2548 and Shen'dralas 2652, both Forever-only); 1411,
+1418, 1425, 1447, 1451, 1452 and 2482 (Mount Hyjal) come from the lists' map files, and
+1420, 1423, 1454, 1456 and 1458 follow Classic's numbering, which every map the probe has
+read matches. Mount Hyjal's continent (Kalimdor) is assumed. Zone seals 113..141.
+**Names (the maintainer's choice):** `Unknown inn of <the list's town>` (e.g. *Unknown inn
+of Razor Hill*). Where the probe read the client's own text at that spot, that text wins:
+*Unknown inn of Powderfuse Port* (Riverglades) and *The Salty Sailor Tavern* (Booty Bay,
+the client's subzone text there). With no town in the lists, the zone; for the two zones
+with two such inns, the faction too (*Unknown Horde inn of The Hinterlands*; names may
+not contain brackets, collection-cosmetics.md 3.2 rule 5). **Left out:** four Dalaran
+innkeepers the lists place in Alterac Mountains (later-expansion IDs), *Stern-faced Bar
+Patron* 221656, Tokal 215643 (on Skindle's spot), an assistant innkeeper (6778), a
+Riverglades bartender, and five entries with no location. **Unverified until the walk or
+#167:** each town text, faction and the twelve map IDs above. **Map IDs freeze at the
+first tag**, so they need checking before then; names can be corrected at any time. The book
+now fits the longer names: the inn page's stamp is 80 high (three name lines), and an inn
+row in the Inns list runs the row's full width. **Rejected:** *zone only* (eight zones
+would list identical names); *zone + number* (meaningless to a player); *waiting for the
+walk* (Horde players could sign nowhere).
+
+---
+
 ### 2026-11-30 — No invented names: an inn the client doesn't name is `Unknown inn of <town>`
 
 **Supersedes 2026-11-13's `<town> Inn`.** The maintainer: names of in-game things are

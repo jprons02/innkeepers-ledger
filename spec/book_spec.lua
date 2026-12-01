@@ -366,38 +366,52 @@ describe("Book: the Inns tab", function()
     local rows = ui.list.rows
     assert.equal("Azeroth", rows[1].text:GetText())
     -- The shipped data marks no place complete yet: each total says there may be more.
-    assert.equal("0 of 1+", rows[1].sub:GetText())
+    assert.equal("0 of 2+", rows[1].sub:GetText())
     assert.equal("Zephras Isle", rows[2].text:GetText())
-    assert.equal("signed 0 of 1+", rows[2].sub:GetText())
+    assert.equal("signed 0 of 2+", rows[2].sub:GetText())
     assert.equal("Calmbreeze Inn", rows[3].text:GetText())
     assert.same({ 0.20, 0.13, 0.08, 0.45 }, rows[3].text.textColor)
     assert.is_false(shown(rows[3].mark))
-    -- Then the other continents by name, each zone and its inns under it.
-    local function texts(from)
-      local out = {}
-      for i = from, #rows do
-        if shown(rows[i].button) then
-          out[#out + 1] = rows[i].text:GetText()
+    assert.equal("Unknown inn of Zephras Isle", rows[4].text:GetText())
+    assert.equal("Eastern Kingdoms", rows[5].text:GetText())
+    -- Then the other continents by name, each zone and its inns under it, page by page.
+    -- A continent running on to the next page repeats its heading there. Every inn the
+    -- player's side can sign (Alliance in the stub, or no faction) is listed once, under
+    -- its zone.
+    local want, wantN = {}, 0
+    for id, rec in pairs(ns.Data.Inns) do
+      if rec.alias == nil and (rec.faction == nil or rec.faction == "Alliance") then
+        want[id], wantN = rec.zone, wantN + 1
+      end
+    end
+    local seen, seenN, pages, zone = {}, 0, 0, nil
+    local continents = { Azeroth = true, ["Eastern Kingdoms"] = true, Kalimdor = true }
+    while true do
+      pages = pages + 1
+      local first = rows[1].text:GetText()
+      assert.is_true(continents[first] == true, "page " .. pages .. " starts with " .. first)
+      for _, row in ipairs(rows) do
+        if shown(row.button) then
+          local text = row.text:GetText()
+          if row.key ~= nil then
+            assert.is_nil(seen[row.key], text)
+            local zoneKey = want[row.key]
+            assert.equal(ns.Data.Zones[zoneKey].name, zone, text)
+            seen[row.key], seenN = true, seenN + 1
+          elseif not continents[text] then
+            zone = text
+          end
         end
       end
-      return out
+      if not ui.left.next:IsEnabled() then
+        break
+      end
+      ui.left.next:Click()
+      assert.equal(pages + 1 .. " / ", ui.left.label:GetText():sub(1, #tostring(pages + 1) + 3))
     end
-    assert.same({ "Eastern Kingdoms", "Elwynn Forest", "Lion's Pride Inn",
-      "Hillsbrad Foothills", "Unknown inn of Southshore", "Loch Modan", "Stoutlager Inn",
-      "Redridge Mountains", "Lakeshire Inn", "Stormwind City", "Unknown inn of Trade District",
-      "Westfall", "Unknown inn of Sentinel Hill" }, texts(4))
-    assert.equal("0 of 7+", rows[4].sub:GetText())
-    assert.equal("1 / 2", ui.left.label:GetText())
-    -- The list's 16 rows are full: Eastern Kingdoms runs on to the next page, which
-    -- repeats its heading.
-    ui.left.next:Click()
-    assert.equal("2 / 2", ui.left.label:GetText())
-    assert.same({ "Eastern Kingdoms", "Wetlands", "Deepwater Tavern", "Kalimdor", "Ashenvale",
-      "Unknown inn of Astranaar", "Darkshore", "Unknown inn of Auberdine", "Desolace",
-      "Unknown inn of Nijel's Point", "Dustwallow Marsh", "Unknown inn of Theramore Isle" },
-      texts(1))
-    assert.equal("0 of 7+", rows[1].sub:GetText())
-    assert.equal("0 of 4+", rows[4].sub:GetText())
+    assert.equal(wantN, seenN)
+    assert.equal(pages .. " / " .. pages, ui.left.label:GetText())
+    assert.is_true(pages > 2)
     -- The label and the page buttons sit on the page file's dark bottom edge (#12): the
     -- label is parchment-colored, and the buttons read < and >.
     assert.same({ 0.87, 0.80, 0.64, 1 }, ui.left.label.textColor)
@@ -405,8 +419,10 @@ describe("Book: the Inns tab", function()
     assert.same({ "<", ">" }, { ui.left.prev:GetText(), ui.left.next:GetText() })
     assert.is_true(ui.left.prev:IsEnabled())
     assert.is_false(ui.left.next:IsEnabled())
-    ui.left.prev:Click()
-    assert.equal("1 / 2", ui.left.label:GetText())
+    for _ = 1, pages - 1 do
+      ui.left.prev:Click()
+    end
+    assert.equal("1 / " .. pages, ui.left.label:GetText())
     ui.left.prev:Click()
     assert.is_true(shown(ui.title.panel))
   end)
@@ -418,7 +434,7 @@ describe("Book: the Inns tab", function()
     local ui = ns.Book.ui
     assert.is_true(shown(ui.list.panel))
     local rows = ui.list.rows
-    assert.equal("signed 1 of 1+", rows[2].sub:GetText())
+    assert.equal("signed 1 of 2+", rows[2].sub:GetText())
     assert.is_true(shown(rows[3].mark))
     assert.same({ 0.20, 0.13, 0.08, 1 }, rows[3].text.textColor)
     assert.is_false(shown(ui.inn.panel))
@@ -874,23 +890,39 @@ describe("Book: quills", function()
     assert.same({ "In use", false }, rows["Cartographer's quill"])
     assert.same({ "Always yours", true }, rows["Plain quill"])
     -- Seals: earned, with their dates.
-    -- Seals page by 7: two pages, collected in order.
-    local seals = {}
-    for page = 1, 2 do
+    -- Seals page by 7, collected in order: the two milestones, then by seal the seal of
+    -- each zone with an inn the player's side can sign (Alliance in the stub, or no faction).
+    local seals, pages = {}, 0
+    while true do
+      pages = pages + 1
       for _, row in ipairs(ns.Book.ui.seals.rows) do
         if shown(row.name) then
           seals[#seals + 1] = row.name:GetText()
         end
       end
-      assert.equal(page < 2, ns.Book.ui.right.next:IsEnabled())
-      if page < 2 then
-        ns.Book.ui.right.next:Click()
+      if not ns.Book.ui.right.next:IsEnabled() then
+        break
+      end
+      ns.Book.ui.right.next:Click()
+    end
+    local ours, bySeal = {}, {}
+    for _, rec in pairs(ns.Data.Inns) do
+      if rec.zone ~= nil and (rec.faction == nil or rec.faction == "Alliance") then
+        ours[rec.zone] = true
       end
     end
-    assert.same({ "Wayfarer's seal", "Innkeeper's seal", "Zephras Isle seal",
-      "Elwynn Forest seal", "Stormwind City seal", "Westfall seal", "Redridge Mountains seal",
-      "Loch Modan seal", "Wetlands seal", "Darkshore seal", "Ashenvale seal",
-      "Dustwallow Marsh seal", "Hillsbrad Foothills seal", "Desolace seal" }, seals)
+    for key, z in pairs(ns.Data.Zones) do
+      if ours[key] then
+        bySeal[#bySeal + 1] = z
+      end
+    end
+    table.sort(bySeal, function(a, b) return a.seal < b.seal end)
+    local want = { "Wayfarer's seal", "Innkeeper's seal" }
+    for _, z in ipairs(bySeal) do
+      want[#want + 1] = z.name .. " seal"
+    end
+    assert.same(want, seals)
+    assert.equal(math.ceil(#want / 7), pages)
     assert.equal("Choose a seal when you sign a guestbook.", ns.Book.ui.seals.hint:GetText())
 
     ns.Book:OpenInn(CALM)
@@ -1008,23 +1040,25 @@ describe("Book: the Collection tab", function()
     ns.Book.ui.tabs.collection:Click()
     local ui = ns.Book.ui
     -- The shipped data marks no place complete: a + after each total, no zone completed.
-    assert.equal("1 of 12+ inns signed", ui.summary.signed:GetText())
-    assert.equal("Zones completed: 0 of 12", ui.summary.zones:GetText())
-    assert.equal("1 of 1+", ui.summary.bars[1].text:GetText())
+    assert.equal("1 of 32+ inns signed", ui.summary.signed:GetText())
+    assert.equal("Zones completed: 0 of 30", ui.summary.zones:GetText())
+    assert.equal("1 of 2+", ui.summary.bars[1].text:GetText())
     assert.equal("Signatures: 1", ui.summary.signatures:GetText())
     assert.equal("Travelers met: 1", ui.summary.travelers:GetText())
     assert.equal("Azeroth", ui.summary.bars[1].name:GetText())
-    assert.equal(356, ui.summary.bars[1].fill.width)
+    assert.equal(178, ui.summary.bars[1].fill.width)
     assert.equal("Eastern Kingdoms", ui.summary.bars[2].name:GetText())
-    assert.equal("0 of 7+", ui.summary.bars[2].text:GetText())
+    assert.equal("0 of 14+", ui.summary.bars[2].text:GetText())
     assert.equal("Kalimdor", ui.summary.bars[3].name:GetText())
-    assert.equal("0 of 4+", ui.summary.bars[3].text:GetText())
+    assert.equal("0 of 16+", ui.summary.bars[3].text:GetText())
     assert.is_false(shown(ui.summary.bars[4].name))
     assert.equal("Azeroth", ui.stamps.title:GetText())
     local cell = ui.stamps.cells[1]
     assert.equal("Calmbreeze Inn", cell.name:GetText())
     assert.equal(date(ns, NOW - 3600), cell.date:GetText())
-    assert.is_false(shown(ui.stamps.cells[2].frame))
+    -- Zephras Isle's other inn, unsigned, ends Azeroth's page.
+    assert.equal("Unknown inn of Zephras Isle", ui.stamps.cells[2].name:GetText())
+    assert.is_false(shown(ui.stamps.cells[3].frame))
     cell.frame:Click()
     assert.equal("inns", ns.Book.nav.tab)
     assert.is_true(shown(ui.inn.panel))
@@ -1080,10 +1114,10 @@ describe("Book: fallbacks", function()
     _G.issecretvalue = function(v) return rawequal(v, hiddenFaction) end
     sign(ns)
     wow.slash("/ledger")
-    assert.equal("signed 1 of 1+", ns.Book.ui.list.rows[2].sub:GetText())
+    assert.equal("signed 1 of 2+", ns.Book.ui.list.rows[2].sub:GetText())
     _G.UnitFactionGroup = function() error("raised on purpose") end
     ns.Book:Changed()
-    assert.equal("signed 1 of 1+", ns.Book.ui.list.rows[2].sub:GetText())
+    assert.equal("signed 1 of 2+", ns.Book.ui.list.rows[2].sub:GetText())
   end)
 
   it("titles the book without a name it can read", function()
@@ -1103,7 +1137,7 @@ describe("Book: fallbacks", function()
     assert.same({ 0.87, 0.80, 0.64, 1 }, ui.notice.textColor)
     assert.is_true(shown(ui.title.panel))
     ui.left.next:Click()
-    assert.equal("signed 0 of 1+", ui.list.rows[2].sub:GetText())
+    assert.equal("signed 0 of 2+", ui.list.rows[2].sub:GetText())
     ui.tabs.cosmetics:Click()
     for _, row in ipairs(ui.quills.rows) do
       if shown(row.use) then

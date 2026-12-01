@@ -427,7 +427,8 @@ local function buildInn(page)
   hang(ui.count, ui.place, 8)
   ui.last = newText(p, "small", CONTENT_W - STAMP_W - 8, PAD, -88)
   hang(ui.last, ui.count, 8)
-  ui.stamp = newStamp(p, STAMP_W - 12, 64, PAD + CONTENT_W - STAMP_W + 12, -20)
+  -- 80 high: its name area takes three lines ("Unknown inn of" and a two-line town).
+  ui.stamp = newStamp(p, STAMP_W - 12, 80, PAD + CONTENT_W - STAMP_W + 12, -20)
   for i = 1, LIMITS.innRows do
     -- fill.inn places and sizes the row; its lines hang under each other.
     local f = CreateFrame("Frame", nil, p)
@@ -752,6 +753,9 @@ function fill.list(ui, m)
       w.key = r.kind == "inn" and r.key or nil
       w.text:ClearAllPoints()
       w.text:SetPoint("TOPLEFT", w.button, "TOPLEFT", INDENT[r.kind] or 0, -6)
+      -- A row with a count on the right stops short of it; one without (an inn) runs
+      -- to the row's end, so a long inn name stays on one line.
+      w.text:SetWidth(r.sub ~= nil and 250 or CONTENT_W - (INDENT[r.kind] or 0))
       setText(w.text, r.text)
       color(w.text, INK, r.faded == true)
       setText(w.sub, r.sub)

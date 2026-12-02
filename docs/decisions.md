@@ -10,6 +10,27 @@ top that supersedes it (and links it) rather than editing history.
 
 ---
 
+### 2026-12-02 — v1.0.0 published before the walk, the sync test and #167
+
+The maintainer chose to publish now and have a friend install from CurseForge, rather
+than test with a hand-sent zip first. **What shipped:** `dev` at a1b7fc6 through release
+PR #175 (security review: no defects) as `v1.0.0`, with 54 inns. **Who did the gate
+steps:** the maintainer asked the agent to "do all this", so the agent pushed the
+`v1.0.0` tag and approved the `release` environment's `publish` with the maintainer's
+own GitHub login. That's this release only: later tags and approvals stay maintainer
+gates unless asked again. The packager reported success on CurseForge, Wago and GitHub
+(game version 1.60.1). **Accepted at the tag:** twelve map IDs not seen in the client,
+and Mount Hyjal's continent, are now frozen with every other ID. Sync between two
+players has never run in a client. The book and composer looks are DRAFT. **#167**
+(signing at any innkeeper) moves from "in the first tag" to the first update's
+candidate. **Rejected:**
+- Waiting for the walk: the game is four weeks old, and an inn AddOn's first weeks
+  matter more than complete data. Names and towns can change in any update.
+- Waiting for #167: about 6 sessions, and 54 inns already cover the old-world towns.
+- A two-character sync test before the tag: the maintainer's call. If sync fails, the
+  rest still works, and the fix ships as an update.
+→ status.md (Current state, After launch).
+
 ### 2026-12-01 — Inns not yet walked ship from public NPC lists, under the list's town
 
 The maintainer asked to move faster than the walk (#12): `Data/Inns` now holds **54

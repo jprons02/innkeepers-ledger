@@ -1,8 +1,11 @@
 # Innkeeper's Ledger
 
-## Unreleased
+## v1.0.0
 
 - Sign the guestbook at the inns you visit, and collect the signatures of travelers you meet.
+- **Inns:** 54 inns across the Eastern Kingdoms, Kalimdor and Zephras Isle, for both
+  factions. An inn whose name isn't confirmed yet reads "Unknown inn of" its town or
+  zone. More inns and names come in updates.
 - **Signing:** talk to an innkeeper and choose "Sign the guestbook". Compose your entry
   from a phrase builder in eight voices, pick a wax seal you've earned, and sign. Each
   inn takes one signature from you per week.

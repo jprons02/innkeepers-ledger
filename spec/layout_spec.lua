@@ -51,7 +51,7 @@ local UTC = {
 -- zone 20.
 local function addPlaces(ns, long)
   local D = ns.Data
-  local npc, seal = 300000, 101
+  local npc, seal = 300000, 200 -- seals 201.., clear of the shipped zones' seals
   local innName = long and "The Wandering Wyvern %03d" or "Wandering Wyvern %03d"
   local zoneName = long and "Thistlewood Hills %d%d" or "Thistle Hills %d%d"
   for c = 1, 7 do
@@ -188,7 +188,7 @@ local function fill(ns, opts)
   opts = opts or {}
   local ledger = ns.ledger
   local ids = { 1, 2, 1001, 1002, 1003 }
-  for id = 102, 115 do
+  for id = 201, 214 do
     ids[#ids + 1] = id
   end
   for id = 1004, 1010 do
@@ -200,7 +200,7 @@ local function fill(ns, opts)
   local phrase = opts.phrase or TYPICAL
   for i = 1, 10 do
     assert.equal("added", ledger:addOwn({ inn = CALM, t = SEPT + i * WEEK, phrase = phrase,
-      seal = i % 2 == 0 and 2 or 102 }))
+      seal = i % 2 == 0 and 2 or 201 }))
   end
   local n = 0
   for id in pairs(ns.Data.Inns) do
@@ -557,7 +557,7 @@ describe("Layout: the book", function()
     -- longest traveler names and a seal on every traveler's signature.
     it("keeps every page of the " .. tab .. " tab in order, longest inputs", function()
       local ns = login({ full = true, long = true, db = fullDb() })
-      fill(ns, { phrase = longestPhrase(ns.Phrase), name = longName, travelerSeal = 102 })
+      fill(ns, { phrase = longestPhrase(ns.Phrase), name = longName, travelerSeal = 201 })
       wow.slash("/ledger")
       local out = visitTab(ns, tab, {})
       assert.same({}, unique(out))
@@ -785,10 +785,10 @@ describe("Layout: each check fails on a broken layout", function()
     row.text:SetText(string.rep("Rested here, dreaming of home. ", 8))
     out = bookProblems(ns, "broken")
     assert.is_true(has(out, "inn.rows[2].text (", "72.0) leaves ("), table.concat(out, "\n"))
-    -- More lines than a box of set height holds: a stamp's name, 28 high.
+    -- More lines than a box of set height holds: a stamp's name, 44 high.
     ui.inn.stamp.name:SetText(string.rep("Calmbreeze ", 6))
     out = bookProblems(ns, "broken")
-    assert.is_true(has(out, "inn.stamp.name: \"Calmbreeze", "is 6 lines (60.0 high) in 28.0"),
+    assert.is_true(has(out, "inn.stamp.name: \"Calmbreeze", "is 6 lines (60.0 high) in 44.0"),
       table.concat(out, "\n"))
     row.text:SetText(string.rep("W", 60)) -- one word wider than the box
     out = bookProblems(ns, "broken")
@@ -945,7 +945,7 @@ describe("Layout: the longest inputs fit (#143)", function()
   -- never need a third line.
   it("a traveler row's name, date and seal take two lines above its phrase", function()
     local ns = login({ full = true, db = fullDb() })
-    fill(ns, { phrase = longestPhrase(ns.Phrase), travelerSeal = 102,
+    fill(ns, { phrase = longestPhrase(ns.Phrase), travelerSeal = 201,
       name = function(i) return i % 2 == 0 and longName(1) or longName(3) end })
     ns.Book:OpenInn(CALM)
     local ui = ns.Book.ui
@@ -997,6 +997,30 @@ describe("Layout: the longest inputs fit (#143)", function()
     assert.equal(top(ui.panel) - 50, top(ui.place))
     assert.equal(top(ui.panel) - 68, top(ui.count))
     assert.equal(top(ui.panel) - 88, top(ui.last))
+  end)
+
+  -- The shipped names (#12): every inn in Data/Inns, signed, on its page and as a stamp
+  -- on its continent's passport page. Unnamed inns read "Unknown inn of <client's town
+  -- text>" (decisions.md 2026-11-30), longer than most real names.
+  it("fits every shipped inn's name on its page and on its stamp", function()
+    local ns = login({ db = fullDb() })
+    local inns, t = {}, SEPT
+    for id, rec in pairs(ns.Data.Inns) do
+      if rec.alias == nil then
+        inns[#inns + 1] = id
+        t = t + WEEK
+        assert.equal("added", ns.ledger:addOwn({ inn = id, t = t, phrase = { 101 } }))
+      end
+    end
+    assert.is_true(#inns >= 12)
+    wow.slash("/ledger")
+    local out = {}
+    for _, id in ipairs(inns) do
+      ns.Book:OpenInn(id)
+      bookProblems(ns, "inn " .. id, out)
+    end
+    visitTab(ns, "collection", out)
+    assert.same({}, unique(out))
   end)
 
   -- The conjunction strip's buttons are 124 wide, 116 inside the border: "Then, LOUDER...",

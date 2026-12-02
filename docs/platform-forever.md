@@ -54,6 +54,15 @@ unverified · ❓ unknown
 In-client results below come from a throwaway probe AddOn (branch `spike/12-probe`, never
 merged) run in the Forever beta, build **1.60.1.70124** (2026-09-29), on 2026-09-30.
 
+**The live client (2026-11-04):** installed in its own folder, `_forever_` (product
+`wowf`), build **1.60.1.70755** at launch, **1.60.1.70938** by 2026-11-13 (the probe's
+`api` entry, 6 025 global functions). Checked in it since: the AddOn loads and signs
+(the first live signature, 2026-11-13, below); live uses classic-era NPC IDs and each
+inn's map chain reads (the Collect and map items below); addon messages in a dungeon
+(the instance item). ❓ Still unchecked: the interface number itself (`16001` assumed,
+the same 1.60.1 as the beta), and whether the beta's Calmbreeze IDs carry over (not
+visited in live yet).
+
 - ✅ **The modern (retail/Midnight) API, not the Classic one.** The install folder and
   product are `_classic_beta_` / `wow_classic_beta`, but `WOW_PROJECT_ID` is `1`
   (`WOW_PROJECT_MAINLINE`), with 5 988 global functions and 271 `C_` namespaces,
@@ -70,11 +79,16 @@ merged) run in the Forever beta, build **1.60.1.70124** (2026-09-29), on 2026-09
 - ✅ **Hidden values outside combat: none seen.** `UnitGUID("player")`,
   `UnitGUID("npc")`, `UnitName("npc")`, `UnitFactionGroup("player")` and the
   `CHAT_MSG_ADDON` sender all read normally (`issecretvalue` false, `canaccessvalue`
-  true). ❓ Inside combat, instances and encounters: not tested yet.
+  true). **In combat and in a dungeon too** (live, 2026-11-10: 323 whispers and 7 party
+  messages received in combat, 68 of them inside The Deadmines, every sender readable;
+  all 109 NPC GUIDs read). Encounters lock addon messages; see the instance item in the
+  checklist.
   `C_ChatInfo.AreOutgoingAddonChatMessagesRestricted` and
   `C_ChatInfo.InChatMessagingLockdown` (false out of combat) exist to ask.
 - ✅ **NPC GUIDs are the retail form** `Creature-0-<server>-<instance>-<zoneUID>-<npcID>-<spawn>`;
   field 6 is the NPC ID (e.g. `251361`). Forever NPC IDs seen so far are 251 000–264 000.
+  **Live keeps the classic-era world's IDs** for its old-world NPCs (Innkeeper Farley is
+  `295`, Innkeeper Allison `6740`); new Forever NPCs still sit above 250 000 (`268511`).
 - ✅ **Gossip:** `GOSSIP_SHOW` fires; `C_GossipInfo.GetOptions()` / `GetText()` work;
   `GossipFrame` is the retail frame (`GossipFrame.GreetingPanel.ScrollBox`, 338×496).
   A `UIPanelButtonTemplate` button parented to `GossipFrame` and anchored under it shows
@@ -89,6 +103,15 @@ merged) run in the Forever beta, build **1.60.1.70124** (2026-09-29), on 2026-09
   (`gossipOptionID` 137079, icon 132052, the binder icon) and *I would like to buy from
   you.* (icon 132060). The binder option is what marks an innkeeper in the probe's log;
   no other NPC logged so far has it.
+- ✅ **Recognizing an innkeeper in live (probe through 2026-11-14, 114 NPCs):** every
+  innkeeper's gossip has *Make this inn your home.* with **icon 132052**, and none of the
+  other 106 NPCs has that icon. **The `gossipOptionID` is not stable:** it differs per
+  innkeeper (95566 Farley; 96506 Brianna, Allison, Heather; 96527 Helbrek, Hearthstove;
+  98485 Shaussiy, Kimlya; 137079 Calmbreeze in the beta), so only the icon (locale-free)
+  or the option text (English only) can mark one. `IsResting()` is `true` at all eight.
+  Where the name text comes from varies: at Farley the subzone text is empty and the
+  zone and minimap texts both read *Lion's Pride Inn*; elsewhere the subzone or minimap
+  text gives the inn's name or only the town (the Collect item below)
 - ✅ **Sitting detection: no query API.** Only actions exist (`ToggleSit`,
   `SitStandOrDescendStart`); nothing reports the stand state.
 - ✅ **Addon messages on custom channels are allowed** (retail behavior): `"CHANNEL"` to a
@@ -121,9 +144,23 @@ in the sections above. **Partly** means the rest of the item is still open.
 - [x] `IsResting()` true inside inns ✅ (`true` at the Calmbreeze Inn, `false` outside,
       readable)
 - [x] Embedded libraries (see [libraries.md](libraries.md)) load without errors ✅
-- [ ] Addon message PARTY / RAID / GUILD round-trip between two characters
+- [ ] Addon message PARTY / RAID / GUILD round-trip between two characters. **Partly**
+      ✅ (live, 2026-11-14, one character in a party and a guild): the AddOn's own
+      `PARTY` and `GUILD` sends on its `InnLedger` prefix echo back to the sender
+      (6 and 8 received, sender = the player), and the ledger drops them as designed
+      ([sync-ledger.md](specs/sync-ledger.md), receive step 5): `travelers` stays empty.
+      No other player in the party or guild ran the AddOn, so a round-trip is still open
 - [ ] Addon messages inside an instance / during an encounter, and which chat type
-      instance groups use (`PARTY`/`RAID` or `INSTANCE_CHAT`)
+      instance groups use (`PARTY`/`RAID` or `INSTANCE_CHAT`). **Partly** ✅ (live, one
+      Deadmines run in a party, 2026-11-10, 7 boss encounters): `PARTY` sends work inside
+      the dungeon, in combat too. **Encounters lock addon messages:** between
+      `ENCOUNTER_START` and `ENCOUNTER_END` a `WHISPER` returns `11`
+      (`AddOnMessageLockdown`) and a `PARTY` send returns `0` (Success) **but never
+      arrives** (0 of 7); the `PARTY` send at `ENCOUNTER_END` arrives. In all 7 the
+      player was in combat too, so `Sync`'s combat hold already covers it; the gap is a
+      player out of combat mid-encounter (dead, or not pulled), where sends drop
+      silently. `C_Map.GetBestMapForUnit("player")` is `nil` inside the dungeon. Still
+      open: `INSTANCE_CHAT` in a group-finder group, `RAID`
 - [ ] Addon message size limit and send rate limits (what ChatThrottleLib assumes).
       **Partly** ✅: 255 bytes, longer messages truncated silently; 30 whispers in one
       frame all arrived. Group and guild throttles untested
@@ -148,10 +185,13 @@ in the sections above. **Partly** means the rest of the item is still open.
       **Partly** ✅: the `CHAT_MSG_ADDON` sender is `"First Surname"` (a space, no realm
       suffix); `GetNormalizedRealmName()` is `ClassicBetaPvP`; `UnitGUID("player")` and
       the weekly-reset API are readable at `PLAYER_LOGIN`; `RegisterAddonMessagePrefix`
-      returns `0`; `LE_PARTY_CATEGORY_HOME` = 1 and `_INSTANCE` = 2 exist. Still open:
-      `GetGuildRosterInfo`'s 17th return, `GUILD_ROSTER_UPDATE` /
-      `C_GuildInfo.GuildRoster()`, `InCombatLockdown` and `PLAYER_REGEN_*`,
-      ChatThrottleLib's `didSend`, home-versus-instance group separation
+      returns `0`; `LE_PARTY_CATEGORY_HOME` = 1 and `_INSTANCE` = 2 exist. Live
+      (2026-11-09..12): `GetGuildRosterInfo` returns 17 values and the 17th is the
+      member's `Player-…` GUID; `GUILD_ROSTER_UPDATE` fires (often: ~1 300 in three
+      days); `PLAYER_REGEN_DISABLED`/`_ENABLED` fire in pairs (329 each), and
+      `C_ChatInfo.InChatMessagingLockdown()` reads `false` at `PLAYER_REGEN_DISABLED`.
+      Still open: `C_GuildInfo.GuildRoster()`, ChatThrottleLib's `didSend`,
+      home-versus-instance group separation
 - [ ] Group sender names (#54). **Partly** ✅: the sender is a bare `"First Surname"`
       with no `-Realm`; `UnitFullName("player")` returns the surname, not our realm;
       `UNKNOWNOBJECT` is `"Unknown"` (AceDB's profile key read it at load). Still open:
@@ -171,16 +211,34 @@ in the sections above. **Partly** means the rest of the item is still open.
       seals are numbered 101, 102, … in the order zones are added
       ([specs/collection-cosmetics.md §8](specs/collection-cosmetics.md#8-contract-for-later-slices)).
       The probe logs every NPC talked to, so this fills in during normal play.
-      **Partly** ✅: 1 inn so far (Calmbreeze Inn, Zephras Isle; zone seal 101). The
-      probe's log read on 2026-10-13: 14 NPCs, all on Zephras Isle (Thendal Village,
-      Thendal Grove, Shen'dar Village), and Coriella Calmbreeze is the only one whose
-      gossip offers *Make this inn your home.*
+      **Partly** ✅: 12 inns so far. Calmbreeze Inn (Zephras Isle, from the beta), and from
+      the live probe (read 2026-11-06, twice on 2026-11-13 and on 2026-11-30; 196 NPCs
+      talked to), 11 Alliance inns, four named by the client: Lion's Pride Inn (Elwynn),
+      Lakeshire Inn (Redridge), Stoutlager Inn (Loch Modan), Deepwater Tavern (Wetlands);
+      and seven the client gives only a town for, listed as `Unknown inn of <town>`
+      (decisions.md 2026-11-30): Trade District (Innkeeper Allison 6740, Stormwind),
+      Sentinel Hill (Westfall), Southshore (Innkeeper Anderson 2352, Hillsbrad
+      Foothills), Auberdine (Darkshore), Astranaar (Innkeeper Kimlya 6738, Ashenvale),
+      Theramore Isle (Innkeeper Janene 6272, Dustwallow Marsh) and Nijel's Point
+      (Innkeeper Lyshaerya 11103, Desolace). The four names are the client's minimap or subzone text; the town text is verbatim
+      (no name is invented or taken from outside the client). No alias seen yet. **The other 42 inns in
+      `Data/Inns` are from public NPC lists, not the client** (decisions.md 2026-12-01):
+      confirm each one's town text, faction and map chain on the walk. The probe's
+      `npcs` table keeps every NPC; its `log` rolls over at 3 000 entries (about three
+      days of play), so read `npcs` for inns
 - [ ] Map IDs readable at each inn (`C_Map.GetBestMapForUnit("player")`, then the
       `C_Map.GetMapInfo(id).parentMapID` chain up to the first *Zone*- and
       *Continent*-type maps, or a *World* map if it comes first); a capital city is its
       own zone. **Partly** ✅: the chain reads; Zephras Isle has **no Continent
-      ancestor** (Zone 2521 → World 947), so it's grouped under Azeroth (947) (#76). Still
-      open: the chain for every other Forever zone, as the collection fills in
+      ancestor** (Zone 2521 → World 947), so it's grouped under Azeroth (947) (#76). In
+      live, every inn's chain reads Zone → Continent → World 947: Eastern Kingdoms
+      (1415) for Elwynn 1429, Stormwind City 1453, Westfall 1436, Redridge 1433, Loch
+      Modan 1432, Wetlands 1437 and Hillsbrad Foothills 1424; Kalimdor (1414) for
+      Darkshore 1439, Ashenvale 1440, Dustwallow Marsh 1445 and Desolace 1443. The
+      probe's chains (to 2026-11-30) also read Riverglades 2548 (Eastern Kingdoms) and
+      Shen'dralas 2652 (Kalimdor), both Forever-only, and 20 more Classic zones, every one
+      at its Classic map ID. Still open: the chains for 1411, 1418, 1420, 1423, 1425,
+      1447, 1451, 1452, 1454, 1456, 1458 and Mount Hyjal 2482 (its continent too)
 - [x] The player's faction token ✅: `UnitFactionGroup("player")` returns `"Alliance"`
       (readable, English); `UnitFactionGroup("npc")` gives an NPC's faction (`"Horde"`,
       `"Alliance"`, or nothing for neutral ones), `UnitReaction` its standing
@@ -203,6 +261,12 @@ in the sections above. **Partly** means the rest of the item is still open.
         partial-data effect in [status.md](status.md) → Follow-ups (release gate)
   - [x] a second click the same week → "You've signed this guestbook this week. Sign
         again after the weekly reset (in 19 hours)." ✅, i.e. Tuesday 16:00 UTC
+  - [x] **the first live signature** ✅ (2026-11-13, build 70938): at Innkeeper Shaussiy
+        (Auberdine, `6737`), the saved file holds one own entry
+        `{ inn = 6737, phrase = { 382, 1404 } }` ("We are most pleased with a quiet
+        village.", a voice-8 template). The owner's name is stored in the two-part
+        `<name> <surname>` form; `earned` stays empty, as it should while no zone is
+        marked complete and the ledger is under 5 inns (#110)
   - [ ] the list composer (#102, replacing the voice rows of #100): the voice strip, the
         template list and the category and word lists render, with the faint gold
         selection mark (`SetColorTexture`) on the chosen row; clicking a row picks it and

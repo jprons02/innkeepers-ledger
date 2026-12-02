@@ -5,9 +5,9 @@
 > [decisions.md](decisions.md).
 > **Read when:** every session, first thing after `CLAUDE.md`.
 
-**Updated:** 2026-12-01 (`Data/Inns` grows from 12 to 54 inns from public NPC lists for
-Forever, the first Horde inns among them, under the list's town until the walk confirms
-each (decisions.md 2026-12-01); #167's spec still waits on the maintainer)
+**Updated:** 2026-12-02 (54 inns on `dev` (#172); the maintainer asked whether to go
+live, so the launch call and the crowd-sourcing questions are below; #167's spec still
+waits on the maintainer)
 
 ## Current state
 
@@ -44,8 +44,9 @@ each (decisions.md 2026-12-01); #167's spec still waits on the maintainer)
   round (2026-10-12) ran clean. Layout checks in busted (#140) use a measured 0.6 em
   text width.
 - **Releasing:** last released to `main` on 2026-10-18 (#153). **`dev` is ahead by #156,
-  #160, #161, #164, #169 and the #167 spec:** `Data/Inns.lua` ships, so the first tag's notes should mention the
-  inns (written at release time: the count changes as the walk goes on). `CHANGELOG.md` holds the first
+  #160, #161, #164, #169, #171, #172 and the #167 spec:** `Data/Inns.lua` ships, so the
+  first tag's notes should mention the inns (written at release time: the count changes
+  as the walk goes on). `CHANGELOG.md` holds the first
   release's notes under `## Unreleased` (#152). No tags yet (maintainer gate). **CI:**
   eight required checks on `ubuntu-24.04`, green.
 
@@ -111,6 +112,21 @@ shipped files
 ## Open questions (maintainer to decide)
 
 None block work; DRAFTs ship until answered.
+- **Go live (asked 2026-12-02):** recommended: tag the first release now, without
+  waiting for #167 or the walk. 54 inns cover the old-world towns, and every list NPC ID
+  the probe met matched. #167 would then ship as the first update. Before the tag: one
+  party session with a second character to try sync, which no client has run yet, and a
+  signature at one list inn. Accepted risks:
+  - twelve map IDs not seen in the client (Classic numbering matched all 17 that were);
+  - towns not seen in the client (fixable any time);
+  - DRAFT looks.
+  Then an agent opens the release PR (security review, `CHANGELOG.md`) and the
+  maintainer tags.
+- **Crowd-sourced inns (the maintainer's idea; recommendations given in session):**
+  - Where players report a missing or wrong inn: (a) comments on the CurseForge/Wago
+    pages, or (b) one repo link on those pages. Never in the AddOn, per policy.
+  - Whether a report needs a second reporter before it's added.
+  - The two reward achievements: for reporting an inn the data lacks.
 - **Signing at any innkeeper (#167):** the eight questions in
   [live-inns.md → Open questions](specs/live-inns.md#open-questions-maintainer): go /
   no-go / smaller variant (recommended: go, in the first tag); land #163 before the
